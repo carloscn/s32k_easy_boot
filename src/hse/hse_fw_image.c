@@ -12,6 +12,13 @@
 #include <stdint.h>
 #include <stddef.h>
 
+/*
+ * Pink HSE FW belongs in s32k312_provision. Easy Boot's int_pflash is 256 KiB
+ * and overflows if this 135 KiB blob is linked. Keep the array behind a
+ * never-set switch so S32DS can still compile the file.
+ */
+#if defined(BOOT_EMBED_HSE_FW_IMAGE)
+
 const uint32_t g_hse_fw_image_len = 135264U;
 
 const uint8_t g_hse_fw_image[] = {
@@ -8470,3 +8477,10 @@ const uint8_t g_hse_fw_image[] = {
     0x6BU, 0x18U, 0xF0U, 0x2FU, 0x42U, 0x3EU, 0xB7U, 0x97U, 0x94U, 0x5DU, 0x16U, 0xD2U, 0x9AU, 0xF3U, 0x6DU, 0x37U,
     0xF1U, 0x07U, 0xC8U, 0x66U, 0x80U, 0xBCU, 0xA9U, 0x03U, 0x05U, 0x8DU, 0x05U, 0x31U, 0x3BU, 0x3AU, 0x22U, 0x9DU,
 };
+
+#else /* !BOOT_EMBED_HSE_FW_IMAGE */
+
+const uint32_t g_hse_fw_image_len = 0U;
+const uint8_t g_hse_fw_image[] = { 0U };
+
+#endif /* BOOT_EMBED_HSE_FW_IMAGE */
